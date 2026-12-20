@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" font-family="Helvetica, Arial, sans-serif">
+  <title>RepoGuard: policy rules, measured SQL workload and LLM review combine into one verdict</title>
+  <desc>Pull request flows through classification, three evidence lanes and a verdict engine to approve and merge, changes requested or human required. A replay and shadow-mode band evaluates a stricter performance gate.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+    <style>
+      .title{font-size:22px;font-weight:700;fill:#0f172a}.sub{font-size:13px;fill:#475569}
+      .group{font-size:13px;font-weight:700;fill:#334155;letter-spacing:.5px}
+      .h{font-size:14px;font-weight:700;fill:#0f172a}.t{font-size:11.5px;fill:#334155}
+      .lbl{font-size:11px;fill:#475569}.lblA{font-size:11px;fill:#b45309;font-weight:700}
+      .tag{font-size:10px;font-weight:700;fill:#fff;letter-spacing:.5px}
+      .use{fill:#fff;stroke:#94a3b8;stroke-width:1.2}
+      .live{fill:#ecfdf5;stroke:#059669;stroke-width:1.6}
+      .ext{fill:#eff6ff;stroke:#3b82f6;stroke-width:1.2}
+      .hosted{fill:#f1f5f9;stroke:#64748b;stroke-width:1.4}
+      .dev{fill:#fffbeb;stroke:#b45309;stroke-width:1.4;stroke-dasharray:7 5}
+      .human{fill:#fef2f2;stroke:#dc2626;stroke-width:1.4}
+      .line{stroke:#475569;stroke-width:1.4;fill:none}
+      .lineA{stroke:#b45309;stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect width="1240" height="760" fill="#fff"/>
+  <text x="20" y="34" class="title">RepoGuard: three kinds of evidence, one verdict</text>
+  <text x="20" y="56" class="sub">Generalized flow as of December 2026. Solid = in use. Dashed amber = in development.</text>
+  <rect x="20" y="90" width="170" height="96" rx="9" class="use"/>
+  <text x="34" y="112" class="h">Pull request</text>
+  <text x="34" y="132.0" class="t">Opened by an analyst or</text>
+  <text x="34" y="148.5" class="t">an AI coding assistant,</text>
+  <text x="34" y="165.0" class="t">against a data repository</text>
+  <rect x="230" y="90" width="190" height="96" rx="9" class="use"/>
+  <text x="244" y="112" class="h">Classify the change</text>
+  <text x="244" y="132.0" class="t">Category from changed paths:</text>
+  <text x="244" y="148.5" class="t">dashboards, knowledge,</text>
+  <text x="244" y="165.0" class="t">pipelines, governance</text>
+  <path d="M190,138 L230,138" class="line" marker-end="url(#arrow)"/>
+  <rect x="470" y="74" width="330" height="122" rx="9" class="use"/>
+  <text x="484" y="96" class="h">1  Policy rules (deterministic)</text>
+  <text x="484" y="116.0" class="t">Scope: one dashboard per PR</text>
+  <text x="484" y="132.5" class="t">Package structure and registration</text>
+  <text x="484" y="149.0" class="t">Protected paths and golden-query rules</text>
+  <text x="484" y="165.5" class="t">Policy is read from the platform,</text>
+  <text x="484" y="182.0" class="t">never from the PR branch</text>
+  <rect x="470" y="210" width="330" height="124" rx="9" class="use"/>
+  <text x="484" y="232" class="h">2  Measured SQL workload</text>
+  <text x="484" y="252.0" class="t">Query plan and a timed run on the</text>
+  <text x="484" y="268.5" class="t">warehouse, per query</text>
+  <text x="484" y="285.0" class="t">Refresh time and rows returned</text>
+  <text x="484" y="301.5" class="t">Whole-dashboard view: repeated heavy</text>
+  <text x="484" y="318.0" class="t">queries across charts (shadow only today)</text>
+  <rect x="470" y="350" width="330" height="108" rx="9" class="use"/>
+  <text x="484" y="372" class="h">3  LLM review</text>
+  <text x="484" y="392.0" class="t">Reads the diff as untrusted content</text>
+  <text x="484" y="408.5" class="t">Logic pass compares new SQL with</text>
+  <text x="484" y="425.0" class="t">sibling reference queries</text>
+  <text x="484" y="441.5" class="t">Security hits are never dismissed by AI</text>
+  <path d="M420,138 L445,138 L445,404" class="line" marker-end="url(#arrow)"/>
+  <path d="M445,134 L470,134" class="line" marker-end="url(#arrow)"/>
+  <path d="M445,272 L470,272" class="line" marker-end="url(#arrow)"/>
+  <path d="M445,404 L470,404" class="line" marker-end="url(#arrow)"/>
+  <rect x="860" y="186" width="170" height="150" rx="9" class="live"/>
+  <text x="874" y="208" class="h">Verdict engine</text>
+  <text x="874" y="228.0" class="t">One verdict from all</text>
+  <text x="874" y="244.5" class="t">evidence</text>
+  <text x="874" y="261.0" class="t">Never softer than a rule</text>
+  <text x="874" y="277.5" class="t">Fails closed if a check</text>
+  <text x="874" y="294.0" class="t">cannot run</text>
+  <path d="M800,134 L830,134 L830,261 L860,261" class="line" marker-end="url(#arrow)"/>
+  <path d="M800,272 L860,272" class="line" marker-end="url(#arrow)"/>
+  <path d="M800,404 L830,404 L830,283 L860,283" class="line" marker-end="url(#arrow)"/>
+  <rect x="1060" y="80" width="160" height="76" rx="9" class="live"/>
+  <text x="1074" y="102" class="h">Approve and merge</text>
+  <text x="1074" y="122.0" class="t">Service account, only</text>
+  <text x="1074" y="138.5" class="t">when every gate is clean</text>
+  <rect x="1060" y="190" width="160" height="76" rx="9" class="use"/>
+  <text x="1074" y="212" class="h">Changes requested</text>
+  <text x="1074" y="232.0" class="t">Inline comments with</text>
+  <text x="1074" y="248.5" class="t">evidence and a fix</text>
+  <rect x="1060" y="300" width="160" height="76" rx="9" class="human"/>
+  <text x="1074" y="322" class="h">Human required</text>
+  <text x="1074" y="342.0" class="t">Pipelines, governance,</text>
+  <text x="1074" y="358.5" class="t">golden SQL, mixed scope</text>
+  <path d="M1030,261 L1045,261 L1045,118 L1060,118" class="line" marker-end="url(#arrow)"/>
+  <path d="M1030,261 L1060,228" class="line" marker-end="url(#arrow)"/>
+  <path d="M1030,261 L1045,261 L1045,338 L1060,338" class="line" marker-end="url(#arrow)"/>
+  <text x="860" y="362" class="lbl">One report and a chat thread</text>
+  <text x="860" y="377" class="lbl">per pull request</text>
+  <rect x="20" y="500" width="1200" height="240" rx="12" class="dev"/>
+  <text x="36" y="522" class="group">EVALUATING A STRICTER PERFORMANCE GATE (in development)</text>
+  <rect x="40" y="538" width="260" height="170" rx="9" class="dev"/>
+  <text x="54" y="560" class="h">Historical PR replay</text>
+  <text x="54" y="580.0" class="t">Past PRs replayed through the</text>
+  <text x="54" y="596.5" class="t">deterministic layers</text>
+  <text x="54" y="613.0" class="t">Two rule versions compared</text>
+  <text x="54" y="629.5" class="t">Shows false positives fixed and</text>
+  <text x="54" y="646.0" class="t">false negatives still missed</text>
+  <rect x="340" y="538" width="280" height="170" rx="9" class="dev"/>
+  <text x="354" y="560" class="h">Shadow gatekeeper</text>
+  <text x="354" y="580.0" class="t">Computes the stricter verdict next</text>
+  <text x="354" y="596.5" class="t">to the real one, on live PRs</text>
+  <text x="354" y="613.0" class="t">Changes no decision and writes</text>
+  <text x="354" y="629.5" class="t">nothing; invariance tests prove it</text>
+  <text x="354" y="646.0" class="t">Measures what the dashboard platform would run</text>
+  <rect x="547.6" y="546" width="64.4" height="17" rx="8.5" fill="#b45309"/>
+  <text x="557.6" y="558" class="tag">SHADOW</text>
+  <rect x="660" y="538" width="260" height="170" rx="9" class="dev"/>
+  <text x="674" y="560" class="h">Compare and decide</text>
+  <text x="674" y="580.0" class="t">Where would the stricter gate</text>
+  <text x="674" y="596.5" class="t">have blocked, and was it right</text>
+  <text x="674" y="613.0" class="t">Accuracy is not yet validated, so</text>
+  <text x="674" y="629.5" class="t">the shadow verdict is evidence,</text>
+  <text x="674" y="646.0" class="t">not an enforcement</text>
+  <rect x="960" y="538" width="240" height="170" rx="9" class="dev"/>
+  <text x="974" y="560" class="h">Enforce</text>
+  <text x="974" y="580.0" class="t">Not active</text>
+  <text x="974" y="596.5" class="t">Turned on only after the shadow</text>
+  <text x="974" y="613.0" class="t">verdicts are validated against</text>
+  <text x="974" y="629.5" class="t">outcomes, and with the owner&#x27;s</text>
+  <text x="974" y="646.0" class="t">approval</text>
+  <rect x="1098.0" y="546" width="94.0" height="17" rx="8.5" fill="#b45309"/>
+  <text x="1108.0" y="558" class="tag">NOT ACTIVE</text>
+  <path d="M300,623 L340,623" class="lineA" marker-end="url(#arrowA)"/>
+  <path d="M620,623 L660,623" class="lineA" marker-end="url(#arrowA)"/>
+  <path d="M920,623 L960,623" class="lineA" marker-end="url(#arrowA)"/>
+</svg>
