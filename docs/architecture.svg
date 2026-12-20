@@ -23,17 +23,18 @@
   <rect width="1240" height="760" fill="#fff"/>
   <text x="20" y="34" class="title">RepoGuard: three kinds of evidence, one verdict</text>
   <text x="20" y="56" class="sub">Generalized flow as of December 2026. Solid = in use. Dashed amber = in development.</text>
-  <rect x="20" y="90" width="170" height="96" rx="9" class="use"/>
+  <rect x="20" y="90" width="170" height="104" rx="9" class="use"/>
   <text x="34" y="112" class="h">Pull request</text>
-  <text x="34" y="132.0" class="t">Opened by an analyst or</text>
-  <text x="34" y="148.5" class="t">an AI coding assistant,</text>
-  <text x="34" y="165.0" class="t">against a data repository</text>
-  <rect x="230" y="90" width="190" height="96" rx="9" class="use"/>
+  <text x="34" y="132.0" class="t">Opened by an analyst or an</text>
+  <text x="34" y="148.5" class="t">AI assistant, against one of</text>
+  <text x="34" y="165.0" class="t">six configured repositories</text>
+  <rect x="230" y="90" width="190" height="104" rx="9" class="use"/>
   <text x="244" y="112" class="h">Classify the change</text>
-  <text x="244" y="132.0" class="t">Category from changed paths:</text>
-  <text x="244" y="148.5" class="t">dashboards, knowledge,</text>
-  <text x="244" y="165.0" class="t">pipelines, governance</text>
-  <path d="M190,138 L230,138" class="line" marker-end="url(#arrow)"/>
+  <text x="244" y="132.0" class="t">Repository rules first, then</text>
+  <text x="244" y="148.5" class="t">category from changed paths:</text>
+  <text x="244" y="165.0" class="t">dashboards, dbt and pipelines,</text>
+  <text x="244" y="181.5" class="t">knowledge, governance</text>
+  <path d="M190,142 L230,142" class="line" marker-end="url(#arrow)"/>
   <rect x="470" y="74" width="330" height="122" rx="9" class="use"/>
   <text x="484" y="96" class="h">1  Policy rules (deterministic)</text>
   <text x="484" y="116.0" class="t">Scope: one dashboard per PR</text>

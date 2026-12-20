@@ -21,7 +21,7 @@ Analysts and AI coding assistants were producing data and dashboard pull request
 
 ## What RepoGuard is
 
-RepoGuard is an AI-assisted reviewer for pull requests into several data and department repositories. For each pull request it:
+RepoGuard is one AI-assisted reviewer that serves **six repositories** across the company's data and department teams, and the rules it applies are not the same in each. For each pull request it:
 
 1. classifies the change by the paths it touches;
 2. runs deterministic policy checks;
@@ -30,6 +30,20 @@ RepoGuard is an AI-assisted reviewer for pull requests into several data and dep
 5. combines everything into one verdict, posts inline comments with evidence, and approves and merges with a service account only when every gate is clean.
 
 It never approves or merges what only a person may decide.
+
+## One reviewer, six repositories, different rules
+
+RepoGuard is not tied to one codebase. Each repository is registered with its own target branch, its own rule set, its own chat channel and its own write switches (approve and merge), which are off by default and turned on per environment. What a pull request has to pass depends on where it is opened:
+
+| Repository | What lives there | What RepoGuard checks |
+|---|---|---|
+| **Analytics monorepo** (the most rule-heavy) | Dashboards for the BI platform, the knowledge base, golden queries, data pipelines (dbt models and orchestration) | **Dashboard changes:** one dashboard per PR, package structure and platform registration, measured query performance and refresh cost, golden-query registry, table-usage rules. **dbt and pipeline changes:** static review, and never approved or merged by RepoGuard. A person decides. |
+| **Four department repositories** (product, monetization and planning teams) | Commands, playbooks, department knowledge | Their own protected paths and rules. The dashboard and golden-query checks exist in the code but have nothing to match there. |
+| **Business-AI repository** (support, economy and VIP teams) | Team workflows, knowledge, a support assistant | Its own list of protected paths, with no shared rule source. |
+
+The difference matters most inside the analytics repository. A change to a **dashboard** that feeds the BI platform is measured on the warehouse and can be approved and merged automatically when every gate is clean. A change to a **dbt model or a pipeline** is never auto-approved, because a wrong change corrupts data that many teams read. The same agent, the same pull-request flow, two different gates, decided by the paths a change touches. Governance and access files are human-only in every repository.
+
+Adding a repository is a registration, not new code: a branch, a rule source, protected paths, a channel and the write switches.
 
 ## What I owned
 
